@@ -1,0 +1,12 @@
+sudo su -
+yum update -y
+yum install -y httpd
+mkdir temp
+cd temp
+wget https://github.com/ruthvik-mt/aws-cloud/archive/refs/heads/main.zip
+unzip main.zip
+cd aws-cloud-main
+mv * /var/www/html/
+cd /var/www/html/
+systemctl enable httpd
+systemctl start httpd
